@@ -1,0 +1,21 @@
+# Локальный запуск без доменов (HTTP на портах 3000 и 8000)
+
+services:
+  web:
+    ports:
+      - "3000:3000"
+    environment:
+      AUTH_URL: http://localhost:3000
+      AUTH_TRUST_HOST: "true"
+      GALLERY_API_URL: http://localhost:3000
+      FITTING_API_URL: http://fitting:8000
+
+  fitting:
+    ports:
+      - "8000:8000"
+    environment:
+      GALLERY_API_URL: http://web:3000
+
+  caddy:
+    profiles:
+      - never

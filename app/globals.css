@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@theme {
+  --color-am-bg: #f5f6f8;
+  --color-am-surface: #ffffff;
+  --color-am-text: #1c1f26;
+  --color-am-muted: #6b7280;
+  --color-am-border: #e5e7eb;
+  --color-am-accent: #1e3a5f;
+  --color-am-accent-hover: #152a47;
+  --color-am-gold: #b8860b;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Inter", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-[var(--color-am-bg)] text-[var(--color-am-text)] antialiased;
+    font-family: var(--font-sans);
+  }
+
+  a {
+    @apply transition-colors duration-200;
+  }
+}

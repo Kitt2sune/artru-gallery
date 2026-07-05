@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" role="img" aria-label="7>1@065=85 =54>ABC?=>">
+  <rect width="800" height="1000" fill="#f1f5f9"/>
+  <rect x="80" y="120" width="640" height="640" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="4"/>
+  <circle cx="320" cy="360" r="48" fill="#94a3b8"/>
+  <path d="M160 680 L320 520 L480 640 L640 480 L720 680 Z" fill="#94a3b8"/>
+  <text x="400" y="860" text-anchor="middle" fill="#64748b" font-family="Georgia, serif" font-size="28">7>1@065=85 =54>ABC?=></text>
+</svg>

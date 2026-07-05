@@ -1,0 +1,82 @@
+[
+  {
+    "id": "tishina-posle-dozhdya",
+    "title": "Тишина после дождя",
+    "artist": "Елена Воробьёва",
+    "hue": 224,
+    "aspect": 1.3333333333333333,
+    "imageUrl": "http://localhost:3000/images/catalog/tishina-posle-dozhdya.svg"
+  },
+  {
+    "id": "gorodskoy-ritm",
+    "title": "Городской ритм",
+    "artist": "Марк Степанов",
+    "hue": 132,
+    "aspect": 1.3333333333333333,
+    "imageUrl": "http://localhost:3000/images/catalog/gorodskoy-ritm.svg"
+  },
+  {
+    "id": "sad-v-poldien",
+    "title": "Сад в полдень",
+    "artist": "Анна Ким",
+    "hue": 37,
+    "aspect": 1.4,
+    "imageUrl": "http://localhost:3000/images/catalog/sad-v-poldien.svg"
+  },
+  {
+    "id": "nochnoy-bereg",
+    "title": "Ночной берег",
+    "artist": "Дмитрий Орлов",
+    "hue": 38,
+    "aspect": 1.3333333333333333,
+    "imageUrl": "http://localhost:3000/images/catalog/nochnoy-bereg.svg"
+  },
+  {
+    "id": "krasnaya-geometriya",
+    "title": "Красная геометрия",
+    "artist": "Ольга Нестерова",
+    "hue": 211,
+    "aspect": 1,
+    "imageUrl": "http://localhost:3000/images/catalog/krasnaya-geometriya.svg"
+  },
+  {
+    "id": "portret-v-siney-komnate",
+    "title": "Портрет в синей комнате",
+    "artist": "Игорь Левин",
+    "hue": 240,
+    "aspect": 1.2857142857142858,
+    "imageUrl": "http://localhost:3000/images/catalog/portret-v-siney-komnate.svg"
+  },
+  {
+    "id": "zimniy-les",
+    "title": "Зимний лес",
+    "artist": "Светлана Панова",
+    "hue": 261,
+    "aspect": 1.375,
+    "imageUrl": "http://localhost:3000/images/catalog/zimniy-les.svg"
+  },
+  {
+    "id": "tsvetochek",
+    "title": "Натюрморт с цветами",
+    "artist": "Мария Руднева",
+    "hue": 308,
+    "aspect": 1.25,
+    "imageUrl": "http://localhost:3000/images/catalog/tsvetochek.svg"
+  },
+  {
+    "id": "pro-shedevry-tretyakovki-elena-vorobyova-mqb0uko5",
+    "title": "Pro шедевры Третьяковки",
+    "artist": "Елена Воробьёва",
+    "hue": 181,
+    "aspect": 101,
+    "imageUrl": "http://localhost:3000/uploads/submissions/f2ba0eb7-7f8d-4e14-8ae6-30bd30f36b11.jpeg"
+  },
+  {
+    "id": "u-morya-elena-vorobyova-mqpo2s3n",
+    "title": "У моря",
+    "artist": "Елена Воробьёва",
+    "hue": 256,
+    "aspect": 0.24,
+    "imageUrl": "http://localhost:3000/uploads/submissions/b358258a-01e1-4584-8a59-c31d50f4c4ef.jpg"
+  }
+]

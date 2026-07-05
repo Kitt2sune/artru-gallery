@@ -1,0 +1,21 @@
+# Продакшен: HTTPS через Caddy (Let's Encrypt)
+# Перед запуском задайте FRONTEND_DOMAIN и BACKEND_DOMAIN в .env
+
+{
+	email {$CADDY_EMAIL}
+}
+
+{$FRONTEND_DOMAIN} {
+	reverse_proxy web:3000
+}
+
+www.{$FRONTEND_DOMAIN} {
+	redir https://{$FRONTEND_DOMAIN}{uri} permanent
+}
+
+{$BACKEND_DOMAIN} {
+	request_body {
+		max_size 32MB
+	}
+	reverse_proxy fitting:8000
+}

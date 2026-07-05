@@ -1,0 +1,15 @@
+uploads/
+outputs/
+public/uploads/
+data/fonts/
+node_modules/
+.next/
+legacy/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.env.local
+.env.*.local
+!.env.docker.example

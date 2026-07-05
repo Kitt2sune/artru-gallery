@@ -1,0 +1,53 @@
+{
+  "name": "artru-gallery",
+  "version": "0.2.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --turbopack",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:push": "drizzle-kit push",
+    "db:migrate-tags": "tsx scripts/migrate-tags.ts",
+    "db:seed": "tsx scripts/seed.ts",
+    "db:fix-slugs": "tsx scripts/fix-slugs.ts",
+    "db:fix-images": "tsx scripts/fix-image-urls.ts",
+    "images:catalog": "node scripts/generate-catalog-images.mjs",
+    "presentation": "python scripts/generate-vkr-presentation.py",
+    "fitting": "python run.py",
+    "fitting:sync": "tsx scripts/sync-fitting-catalog.ts",
+    "test": "tsx scripts/run-integration-tests.ts",
+    "test:integration": "tsx scripts/run-integration-tests.ts",
+    "test:load": "tsx scripts/run-load-tests.ts",
+    "docker:up": "docker compose up -d --build",
+    "docker:local": "docker compose -f docker-compose.yml -f docker-compose.local.yml up -d --build",
+    "postinstall": "node scripts/ensure-data-dir.mjs"
+  },
+  "dependencies": {
+    "@libsql/client": "^0.15.9",
+    "bcryptjs": "^3.0.2",
+    "drizzle-orm": "^0.44.2",
+    "next": "^15.3.3",
+    "next-auth": "^5.0.0-beta.28",
+    "pdfkit": "^0.17.1",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "zod": "^3.25.67"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.8",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/node": "^22.15.29",
+    "@types/pdfkit": "^0.13.9",
+    "@types/react": "^19.1.6",
+    "@types/react-dom": "^19.1.5",
+    "drizzle-kit": "^0.31.1",
+    "eslint": "^9.28.0",
+    "eslint-config-next": "^15.3.3",
+    "tailwindcss": "^4.1.8",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3"
+  }
+}

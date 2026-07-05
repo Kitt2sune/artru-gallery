@@ -1,0 +1,67 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        FRONTEND_DOMAIN: ${FRONTEND_DOMAIN:-artru.gallery}
+        BACKEND_DOMAIN: ${BACKEND_DOMAIN:-fitting.artru.gallery}
+    environment:
+      DATABASE_URL: file:/app/data/artru.db
+      AUTH_SECRET: ${AUTH_SECRET:-please-set-auth-secret-in-env-file}
+      AUTH_URL: https://${FRONTEND_DOMAIN:-artru.gallery}
+      AUTH_TRUST_HOST: "true"
+      GALLERY_API_URL: https://${FRONTEND_DOMAIN:-artru.gallery}
+      FITTING_API_URL: http://fitting:8000
+      FRONTEND_DOMAIN: ${FRONTEND_DOMAIN:-artru.gallery}
+      BACKEND_DOMAIN: ${BACKEND_DOMAIN:-fitting.artru.gallery}
+    volumes:
+      - artru-data:/app/data
+      - artru-uploads:/app/public/uploads
+    depends_on:
+      fitting:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  fitting:
+    build:
+      context: .
+      dockerfile: Dockerfile.fitting
+    environment:
+      GALLERY_API_URL: https://${FRONTEND_DOMAIN:-artru.gallery}
+    volumes:
+      - fitting-scenes:/app/uploads/scenes
+      - fitting-outputs:/app/outputs
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2-alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      FRONTEND_DOMAIN: ${FRONTEND_DOMAIN:-artru.gallery}
+      BACKEND_DOMAIN: ${BACKEND_DOMAIN:-fitting.artru.gallery}
+      CADDY_EMAIL: ${CADDY_EMAIL:-admin@${FRONTEND_DOMAIN:-artru.gallery}}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      - web
+      - fitting
+    restart: unless-stopped
+
+volumes:
+  artru-data:
+  artru-uploads:
+  fitting-scenes:
+  fitting-outputs:
+  caddy-data:
+  caddy-config:
